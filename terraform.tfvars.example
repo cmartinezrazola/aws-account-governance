@@ -1,0 +1,56 @@
+aws_region = "eu-central-1"
+
+groups = {
+  administrators = {
+    display_name = "Administrators"
+    description  = "Administrative access across AWS accounts."
+  }
+  security_auditors = {
+    display_name = "SecurityAuditors"
+    description  = "Read-only security and compliance review."
+  }
+  developers = {
+    display_name = "Developers"
+    description  = "Application development access."
+  }
+}
+
+users = {
+  alex_rivera = {
+    user_name    = "alex.rivera"
+    display_name = "Alex Rivera"
+    given_name   = "Alex"
+    family_name  = "Rivera"
+    email        = "alex.rivera@example.org"
+    groups       = ["administrators"]
+  }
+  elena_novak = {
+    user_name    = "elena.novak"
+    display_name = "Elena Novak"
+    given_name   = "Elena"
+    family_name  = "Novak"
+    email        = "elena.novak@example.org"
+    groups       = ["security_auditors"]
+  }
+}
+
+account_assignments = {
+  admins_mgmt = {
+    principal_type = "GROUP"
+    principal_key  = "administrators"
+    permission_set = "admin_access"
+    target_id      = "123456789012"
+  }
+  auditors_mgmt = {
+    principal_type = "GROUP"
+    principal_key  = "security_auditors"
+    permission_set = "read_only"
+    target_id      = "123456789012"
+  }
+  devs_app = {
+    principal_type = "GROUP"
+    principal_key  = "developers"
+    permission_set = "read_only"
+    target_id      = "123456789012"
+  }
+}
